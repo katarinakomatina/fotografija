@@ -612,3 +612,88 @@ h1 span {
 .hero-img {
   position: relative;
 }
+
+/* razglednice se okreću (poleđina sa pozdravom i markom) */
+.cards.fx-flip {
+  perspective: 1400px;
+}
+.fx-flip .postcard {
+  transform-style: preserve-3d;
+}
+.fx-flip .postcard > :not(.pc-back) {
+  backface-visibility: hidden;
+}
+.fx-flip .postcard:hover {
+  rotate: y 180deg;
+  transition: rotate 0.8s cubic-bezier(0.3, 0.7, 0.2, 1) 0s !important;
+}
+.pc-back {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 16px;
+  padding: 22px 20px;
+  background: inherit;
+  background-color: #f4ead6;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  color: var(--ink);
+}
+.pc-msg {
+  align-self: center;
+  padding-right: 14px;
+  border-right: 1.5px solid rgba(45, 36, 28, 0.25);
+  font-size: 24px;
+  line-height: 1.25;
+  text-align: left;
+}
+.pc-msg b {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--rust-dark, #7d3a1f);
+  font-size: 30px;
+  font-weight: 700;
+}
+.pc-msg .sig {
+  display: block;
+  margin-top: 10px;
+  font-size: 26px;
+  text-align: right;
+}
+.pc-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.pc-stamp {
+  width: 64px;
+  rotate: 4deg;
+  box-shadow: 0 2px 4px rgba(45, 36, 28, 0.2);
+}
+.pc-post {
+  position: absolute;
+  top: 18px;
+  right: 34px;
+  width: 78px;
+  opacity: 0.55;
+  rotate: -16deg;
+  mix-blend-mode: multiply;
+}
+.pc-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  margin-top: auto;
+}
+.pc-lines i {
+  display: block;
+  height: 1.5px;
+  background: rgba(45, 36, 28, 0.3);
+}
+.pc-open {
+  margin-top: 14px;
+  font-size: 11px;
+}

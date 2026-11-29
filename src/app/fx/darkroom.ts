@@ -28,12 +28,14 @@ import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRe
 })
 export class FxDarkroom {
   readonly src = input.required<string>();
+  /** false = bez "razvijanja", samo voda (npr. za slike u galeriji) */
+  readonly develop = input(true);
 
   constructor() {
     const host = inject(ElementRef<HTMLElement>).nativeElement as HTMLElement;
     const destroy = inject(DestroyRef);
     afterNextRender(() => {
-      const stop = start(host, host.querySelector('canvas')!, this.src());
+      const stop = start(host, host.querySelector('canvas')!, this.src(), { develop: this.develop(), ambient: this.develop() });
       destroy.onDestroy(stop);
     });
   }
@@ -94,7 +96,14 @@ void main() {
   outColor = vec4(col, 1.0);
 }`;
 
-function start(host: HTMLElement, canvas: HTMLCanvasElement, src: string): () => void {
+export interface WaterOptions {
+  /** razvijanje od papira do boje na početku */
+  develop: boolean;
+  /** povremene kapi same od sebe */
+  ambient: boolean;
+}
+
+export function start(host: HTMLElement, canvas: HTMLCanvasElement, src: string, opt: WaterOptions = { develop: true, ambient: true }): () => void {
   const ctx = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: false });
   if (!ctx) {
     host.remove();
@@ -164,8 +173,9 @@ function start(host: HTMLElement, canvas: HTMLCanvasElement, src: string): () =>
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     ready = 1;
     devStart = performance.now();
+    canvas.style.opacity = '1';
     // nekoliko kapi dok se razvija
-    for (let i = 0; i < 4; i++) setTimeout(() => drop(0.2 + Math.random() * 0.6, 0.2 + Math.random() * 0.6, 3, 1.2), 300 + i * 450);
+    if (opt.develop) for (let i = 0; i < 4; i++) setTimeout(() => drop(0.2 + Math.random() * 0.6, 0.2 + Math.random() * 0.6, 3, 1.2), 300 + i * 450);
     wake();
   };
   img.src = src;
@@ -256,29 +266,31 @@ function start(host: HTMLElement, canvas: HTMLCanvasElement, src: string): () =>
     raf = 0;
     if (!visible) return;
     // kada lagano "ljulja" s vremena na vreme
-    if (ready && now - lastAmbient > 2600) {
+    if (opt.ambient && ready && now - lastAmbient > 2600) {
       lastAmbient = now;
       drop(0.15 + Math.random() * 0.7, 0.15 + Math.random() * 0.7, 3, 0.5);
     }
     step();
     gl.activeTexture(gl.TEXTURE1);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32F, W, H, 0, gl.RED, gl.FLOAT, cur);
-    const dev = ready ? Math.min(1, (now - devStart) / 2600) : 0;
+    const dev = !opt.develop ? 1 : ready ? Math.min(1, (now - devStart) / 2600) : 0;
     gl.uniform1f(U('uDev'), dev);
     gl.uniform1f(U('uReady'), ready);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     // nastavi dok ima talasa ili dok se razvija (kapi uvek povremeno dolaze → lagano živi)
     if (energy > 0.02 || dev < 1 || !ready) wake();
-    else setTimeout(wake, 2700 - (now - lastAmbient));
+    else if (opt.ambient) setTimeout(wake, 2700 - (now - lastAmbient));
   }
 
   function wake() {
     if (!raf && !dead) raf = requestAnimationFrame(frame);
   }
 
-  // pre nego što stigne slika: papir
-  gl.clearColor(0.94, 0.9, 0.83, 1);
-  gl.clear(gl.COLOR_BUFFER_BIT);
+  // pre nego što stigne slika: papir (kod "samo voda" platno je nevidljivo dok slika ne stigne)
+  if (opt.develop) {
+    gl.clearColor(0.94, 0.9, 0.83, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+  } else canvas.style.opacity = '0';
   wake();
 
   return () => {

@@ -17,6 +17,9 @@ A travel-photography portfolio styled as a vintage travel journal, with paper te
   - a scroll-driven 3D fly-through of featured photos (CSS 3D camera moving through floating polaroids);
   - parallax hero layers that also follow the mouse, animated title;
   - a paper plane that flies across the map section as you scroll;
+  - photos "develop" from sepia to colour as the camera approaches them in the fly-through;
+  - gallery photos ripple like water under the cursor (the same shader, created on hover and disposed on leave);
+  - postcards flip over on hover to reveal a handwritten back with a stamp and postmark;
   - scroll-reveal for photos and postcards, 3D tilt with glare on hover, a styled cursor;
   - page transitions via the View Transitions API.
   All effects live in `src/app/fx` and run in one shared `requestAnimationFrame` loop.

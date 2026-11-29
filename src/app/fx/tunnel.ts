@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Photo } from '../core/models';
-import { Data, thumbUrl } from '../core/data';
+import { thumbUrl } from '../core/data';
 import { I18n } from '../core/i18n';
 import { Fx, clamp } from './fx';
 
@@ -31,14 +31,7 @@ const GAP = 900;
   imports: [RouterLink],
   template: `
     <div class="stage">
-      <div class="bg-word" aria-hidden="true">
-        @for (w of words(); track w.id) {
-          <span [class.on]="w.id === activeCountry()">{{ w.name }}</span>
-        }
-      </div>
-
       <div class="intro" [style.opacity]="introOpacity()">
-        <div class="label">{{ i18n.t('featured') }}</div>
         <h2>{{ i18n.t('tunnelTitle') }}</h2>
         <p class="hand">{{ i18n.t('tunnelHint') }} ↓</p>
       </div>
@@ -122,32 +115,6 @@ const GAP = 900;
       text-align: center;
       color: var(--ink);
     }
-    .bg-word {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      pointer-events: none;
-    }
-    .bg-word span {
-      grid-area: 1 / 1;
-      font-family: var(--serif, serif);
-      font-style: italic;
-      font-size: clamp(90px, 19vw, 300px);
-      line-height: 1;
-      color: transparent;
-      -webkit-text-stroke: 1.5px rgba(165, 83, 46, 0.35);
-      white-space: nowrap;
-      opacity: 0;
-      transform: scale(0.92);
-      transition:
-        opacity 0.7s,
-        transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
-    }
-    .bg-word span.on {
-      opacity: 1;
-      transform: scale(1);
-    }
     .intro {
       position: absolute;
       inset: 0;
@@ -161,8 +128,10 @@ const GAP = 900;
       z-index: 3;
     }
     .intro h2 {
-      margin: 10px 0 6px;
-      font-size: clamp(48px, 7vw, 96px);
+      max-width: 13em;
+      margin: 0 0 8px;
+      font-size: clamp(40px, 5.6vw, 84px);
+      line-height: 1.05;
     }
     .intro p {
       font-size: 28px;
@@ -231,7 +200,6 @@ const GAP = 900;
 })
 export class FxTunnel {
   protected readonly i18n = inject(I18n);
-  private readonly data = inject(Data);
   readonly photos = input.required<Photo[]>();
   readonly open = output<number>();
 
@@ -239,11 +207,6 @@ export class FxTunnel {
   readonly progress = signal(0);
   readonly active = signal(0);
 
-  readonly words = computed(() => {
-    const ids = [...new Set(this.photos().map((p) => p.country))];
-    return ids.map((id) => ({ id, name: this.i18n.pick(this.data.country(id)?.name ?? { sr: id, en: id }) }));
-  });
-  readonly activeCountry = computed(() => (this.progress() < 0.04 ? '' : (this.photos()[this.active()]?.country ?? '')));
   readonly introOpacity = computed(() => clamp(1 - this.progress() * 14, 0, 1));
   readonly endOpacity = computed(() => clamp((this.progress() - 0.93) * 16, 0, 1));
   readonly counter = computed(() => {
@@ -315,6 +278,13 @@ export class FxTunnel {
           const dim = 0.2 + 0.8 * clamp(p * 14, 0, 1); // dok se vidi naslov, slike su prigušene
           c.style.opacity = (op * dim).toFixed(3);
           c.style.visibility = op < 0.01 ? 'hidden' : 'visible';
+          // slika se "razvija" dok joj prilaziš: iz daljine sepija i bleda, izbliza prave boje
+          const devp = Math.round(clamp(1 + (d + 250) / (GAP * 2.2), 0, 1) * 10) / 10;
+          if (c.dataset['dev'] !== String(devp)) {
+            c.dataset['dev'] = String(devp);
+            const img = c.firstElementChild as HTMLElement;
+            img.style.filter = devp >= 1 ? '' : `sepia(${(1 - devp).toFixed(1)}) brightness(${(1 + (1 - devp) * 0.25).toFixed(2)}) contrast(${(1 - (1 - devp) * 0.3).toFixed(2)})`;
+          }
           c.style.transform = `translate(-50%, -50%) translate3d(${s.x.toFixed(1)}px, ${s.y}px, ${s.z}px) rotateY(${s.ry}deg) rotate(${s.rot}deg)`;
           const ad = Math.abs(d + 250);
           if (ad < bestD) {

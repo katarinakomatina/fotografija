@@ -97,9 +97,9 @@
 
 <!-- ============ RAZGLEDNICE DRŽAVA ============ -->
 <section class="wrap block">
-  <div class="cards">
+  <div class="cards" [class.fx-flip]="fx.on() && fx.finePointer">
     @for (c of postcards(); track c.id; let i = $index) {
-      <a class="postcard paper-card" fxReveal="deal" [fxDelay]="i" fxTilt [routerLink]="['/drzava', c.id]" [style.--r.deg]="c.rot">
+      <a class="postcard paper-card" fxReveal="deal" [fxDelay]="i" [routerLink]="['/drzava', c.id]" [style.--r.deg]="c.rot">
         @if (c.ill) {
           <img class="ill" [src]="'img/ilustracije/' + c.ill + '.webp'" alt="" loading="lazy" />
         }
@@ -108,6 +108,22 @@
           <span class="flag fi fi-{{ c.iso }}"></span>
         </span>
         <span class="label">{{ i18n.count(c.count, 'photos') }} →</span>
+        @if (fx.on() && fx.finePointer) {
+          <!-- poleđina razglednice: okrene se kad pređeš mišem -->
+          <span class="pc-back" aria-hidden="true">
+            <span class="pc-msg hand">
+              {{ i18n.t('pcGreeting') }}<br />
+              <b>{{ c.name }}</b><br />
+              <span class="sig">— Katarina</span>
+            </span>
+            <span class="pc-side">
+              <img class="pc-stamp" src="img/ukrasi/marka.webp" alt="" />
+              <img class="pc-post" src="img/ukrasi/pecat.webp" alt="" />
+              <span class="pc-lines"><i></i><i></i><i></i></span>
+              <span class="label pc-open">{{ i18n.count(c.count, 'photos') }} →</span>
+            </span>
+          </span>
+        }
       </a>
     }
   </div>
