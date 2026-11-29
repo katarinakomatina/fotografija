@@ -12,6 +12,13 @@ A travel-photography portfolio styled as a vintage travel journal, with paper te
 - **Lightbox.**
   - Keyboard navigation, swipe on touch devices and a thumbnail strip.
   - Pinch-to-zoom and double-tap zoom on mobile; mouse-wheel zoom and drag-to-pan on desktop.
+- **Scroll & motion effects** (toggle in the admin panel, off for users who prefer reduced motion):
+  - parallax hero layers that also follow the mouse, animated title;
+  - a pinned horizontal "film strip" of featured photos driven by vertical scroll;
+  - a paper plane that flies across the map section as you scroll;
+  - scroll-reveal for photos and postcards, 3D tilt with glare on hover, a custom cursor;
+  - page transitions via the View Transitions API.
+  All effects live in `src/app/fx` and run in one shared `requestAnimationFrame` loop.
 - **Bilingual.** The interface is in Serbian and English, and the chosen language is remembered.
 - **Responsive.** Designed for both desktop and mobile.
 - **Image loading.** One shared `IntersectionObserver` loads images about 1.5 screens ahead. Failed requests are retried automatically, and images fade in once loaded.

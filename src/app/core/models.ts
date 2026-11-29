@@ -51,6 +51,8 @@ export interface SiteText {
   aboutEn: string;
   email: string;
   instagram: string;
+  /** animacije i efekti (skrol, 3D, kursor); ako ne piše ništa = uključeno */
+  effects?: boolean;
   aboutPhoto?: string; // npr. "img/o-meni.jpg?v=3" — postavlja se u adminu
 }
 

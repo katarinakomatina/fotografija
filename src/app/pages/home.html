@@ -1,10 +1,17 @@
 <!-- ============ NASLOVNA ============ -->
 <section class="hero">
   <div class="wrap hero-in">
-    <div class="hero-text rise">
+    <div class="hero-text rise" fxParallax="-0.3">
       <img class="deco h-branch" src="img/ukrasi/linija-maslina.webp" alt="" />
       <div class="label">{{ i18n.t('photography') }} · {{ i18n.count(data.countries().length, 'countries') }}</div>
-      <h1>Katarina<br /><span>Komatina</span></h1>
+      @if (fx.on()) {
+        <h1 class="fx-letters" aria-label="Katarina Komatina">
+          @for (l of first; track $index) {<i class="l" aria-hidden="true" [style.--i]="$index">{{ l }}</i>}<br />
+          <span>@for (l of last; track $index) {<i class="l" aria-hidden="true" [style.--i]="$index + first.length">{{ l }}</i>}</span>
+        </h1>
+      } @else {
+        <h1>Katarina<br /><span>Komatina</span></h1>
+      }
       <p class="tag hand">
         <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.6 7.4L21 12l-7.4 1.6L12 21l-1.6-7.4L3 12l7.4-1.6z" /></svg>
         {{ tagline() }}
@@ -21,17 +28,17 @@
 
     <div class="hero-photo">
       @if (hero(); as h) {
-        <button type="button" class="hero-img torn-left" [style.--ar]="h.w / h.h" (click)="openHero()" [attr.aria-label]="i18n.pick(h.place)">
+        <button type="button" class="hero-img torn-left" fxParallax="0.12" [fxDepth]="-8" [style.--ar]="h.w / h.h" (click)="openHero()" [attr.aria-label]="i18n.pick(h.place)">
           <app-photo [photo]="h" size="full" [ratio]="h.w + ' / ' + h.h" [eager]="true" [alt]="i18n.pick(h.place)" />
         </button>
       }
-      <img class="deco h-stamp" src="img/ukrasi/pecat.webp" alt="" />
-      <a routerLink="/mapa" class="ticket">
+      <img class="deco h-stamp" src="img/ukrasi/pecat.webp" alt="" fxParallax="-0.7" [fxDepth]="26" [fxSpin]="50" />
+      <a routerLink="/mapa" class="ticket" fxParallax="-0.25" [fxDepth]="14">
         <span class="t1">{{ i18n.t('exploreByCountry') }}</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg>
       </a>
       @if (small(); as s) {
-        <button type="button" class="mini" [style.--ar]="s.w / s.h" (click)="openSmall()" [attr.aria-label]="i18n.pick(s.place)">
+        <button type="button" class="mini" fxParallax="-0.55" [fxDepth]="22" [fxSpin]="10" [style.--ar]="s.w / s.h" (click)="openSmall()" [attr.aria-label]="i18n.pick(s.place)">
           <span class="tape"></span>
           <app-photo [photo]="s" [ratio]="s.w + ' / ' + s.h" />
         </button>
@@ -43,22 +50,27 @@
 
 <!-- ============ MAPA ============ -->
 <section class="wrap block map-block">
-  <div class="section-title">
+  @if (fx.on()) {
+    <app-fx-flight />
+  }
+  <div class="section-title" fxReveal>
     <h2>{{ i18n.t('exploreByCountry') }}</h2>
     <p class="lead">{{ i18n.t('chooseCountryHint') }}</p>
   </div>
   <div class="map-grid">
-    <div class="map-paper paper-card">
+    <div class="map-paper paper-card" fxReveal="zoom">
       <app-world-map />
     </div>
   </div>
 </section>
 
 <!-- ============ IZDVOJENO ============ -->
-<section class="block featured">
+<section class="block featured" fxPin>
+  <div class="pin-sticky">
   <div class="wrap section-title">
     <h2>{{ i18n.t('featured') }}</h2>
     <p class="lead">{{ i18n.t('featuredSub') }}</p>
+    <div class="pin-meta label" aria-hidden="true"><span class="pin-count">01</span><span class="pin-line"><span class="pin-bar"></span></span></div>
     <div class="reel-nav">
       <button type="button" class="rn" (click)="scrollReel(reel, -1)" [attr.aria-label]="i18n.t('prev')">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" /></svg>
@@ -69,19 +81,26 @@
     </div>
   </div>
   <div class="reel" #reel>
-    @for (p of featured(); track p.id; let i = $index) {
-      <button type="button" class="reel-item" [style.--ar]="p.w / p.h" [style.--tilt.deg]="p.tilt" (click)="openFeatured(i)" [attr.aria-label]="i18n.pick(p.place)">
+    @for (p of reelList(); track p.id; let i = $index) {
+      <button type="button" class="reel-item" fxTilt [style.--ar]="p.w / p.h" [style.--tilt.deg]="p.tilt" (click)="openFeatured(i)" [attr.aria-label]="i18n.pick(p.place)">
         <app-photo [photo]="p" [ratio]="p.w + ' / ' + p.h" [alt]="i18n.pick(p.place)" />
       </button>
     }
+    @if (fx.on()) {
+      <a routerLink="/fotografije" class="reel-end">
+        <span class="hand">{{ i18n.t('explorePhotos') }}</span>
+        <span class="arrow">→</span>
+      </a>
+    }
+  </div>
   </div>
 </section>
 
 <!-- ============ RAZGLEDNICE DRŽAVA ============ -->
 <section class="wrap block">
   <div class="cards">
-    @for (c of postcards(); track c.id) {
-      <a class="postcard paper-card" [routerLink]="['/drzava', c.id]" [style.--r.deg]="c.rot">
+    @for (c of postcards(); track c.id; let i = $index) {
+      <a class="postcard paper-card" fxReveal="deal" [fxDelay]="i" fxTilt [routerLink]="['/drzava', c.id]" [style.--r.deg]="c.rot">
         @if (c.ill) {
           <img class="ill" [src]="'img/ilustracije/' + c.ill + '.webp'" alt="" loading="lazy" />
         }
@@ -99,7 +118,7 @@
 <section class="about-band">
   <div class="band torn-top">
     <div class="wrap about-in">
-      <div class="me">
+      <div class="me" fxParallax="-0.25" [fxSpin]="-8">
         <span class="tape"></span>
         @if (data.site()?.aboutPhoto; as src) {
           <img [src]="src" alt="Katarina Komatina" class="cam photo" />
@@ -107,7 +126,7 @@
           <img src="img/ukrasi/aparat.webp" alt="" class="cam" />
         }
       </div>
-      <div class="about-text">
+      <div class="about-text" fxReveal>
         <h2>{{ i18n.t('aboutTitle') }}</h2>
         <p class="lead">{{ about() }}</p>
         <a routerLink="/o-meni" class="btn">{{ i18n.t('aboutCta') }} <span class="arrow">→</span></a>

@@ -307,3 +307,90 @@ a:hover > .arrow {
     scroll-behavior: auto !important;
   }
 }
+
+/* =====================================================================
+   EFEKTI (folder src/app/fx) — rade samo kad su uključeni u adminu
+   ===================================================================== */
+
+/* pojavljivanje pri skrolu */
+.fx-r {
+  opacity: 0;
+  translate: 0 46px;
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--fx-d, 0ms),
+    translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--fx-d, 0ms),
+    scale 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--fx-d, 0ms),
+    rotate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--fx-d, 0ms);
+}
+.fx-r.fx-zoom {
+  scale: 0.92;
+}
+.fx-r.fx-deal {
+  translate: 0 120px;
+  rotate: -12deg;
+}
+.fx-r.fx-in {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  rotate: 0deg;
+}
+
+/* 3D naginjanje + odsjaj */
+.fx-tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  transition:
+    rotate 0.25s ease-out,
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s !important;
+}
+.fx-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: soft-light;
+  transition: opacity 0.3s;
+}
+
+/* prilagođeni kursor: sakrij sistemski (osim u poljima za kucanje) */
+html.fx-cursor,
+html.fx-cursor a,
+html.fx-cursor button {
+  cursor: none;
+}
+
+/* naslov koji "pada" slovo po slovo */
+.fx-letters .l {
+  display: inline-block;
+  animation: fx-drop 0.9s cubic-bezier(0.2, 0.8, 0.2, 1.2) backwards;
+  animation-delay: calc(var(--i) * 45ms + 150ms);
+}
+@keyframes fx-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-0.6em) rotate(-14deg);
+  }
+}
+
+/* prelaz između stranica (View Transitions) */
+::view-transition-old(root) {
+  animation: fx-page-out 0.35s ease both;
+}
+::view-transition-new(root) {
+  animation: fx-page-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes fx-page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+@keyframes fx-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
