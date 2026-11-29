@@ -13,10 +13,11 @@ A travel-photography portfolio styled as a vintage travel journal, with paper te
   - Keyboard navigation, swipe on touch devices and a thumbnail strip.
   - Pinch-to-zoom and double-tap zoom on mobile; mouse-wheel zoom and drag-to-pan on desktop.
 - **Scroll & motion effects** (toggle in the admin panel, off for users who prefer reduced motion):
+  - a "darkroom" hero: the main photo develops from blank paper to sepia to colour, and its surface ripples like developer liquid under the cursor (WebGL2 shader + CPU wave simulation);
+  - a scroll-driven 3D fly-through of featured photos (CSS 3D camera moving through floating polaroids);
   - parallax hero layers that also follow the mouse, animated title;
-  - a pinned horizontal "film strip" of featured photos driven by vertical scroll;
   - a paper plane that flies across the map section as you scroll;
-  - scroll-reveal for photos and postcards, 3D tilt with glare on hover, a custom cursor;
+  - scroll-reveal for photos and postcards, 3D tilt with glare on hover, a styled cursor;
   - page transitions via the View Transitions API.
   All effects live in `src/app/fx` and run in one shared `requestAnimationFrame` loop.
 - **Bilingual.** The interface is in Serbian and English, and the chosen language is remembered.

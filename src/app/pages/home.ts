@@ -1,12 +1,14 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Data } from '../core/data';
+import { Photo } from '../core/models';
 import { I18n } from '../core/i18n';
 import { PhotoView } from '../shared/photo';
 import { WorldMap } from '../shared/world-map';
 import { LightboxService } from '../shared/lightbox';
 import { Fx } from '../fx/fx';
 import { FX } from '../fx';
+import { fullUrl } from '../core/data';
 
 @Component({
   selector: 'app-home',
@@ -70,6 +72,11 @@ export class Home {
       }))
       .filter((c) => c.count > 0);
   });
+
+  /** adresa velike slike (za efekat mračne komore) */
+  full(p: Photo): string {
+    return fullUrl(p);
+  }
 
   openFeatured(i: number): void {
     this.lb.open(this.featured(), i);
