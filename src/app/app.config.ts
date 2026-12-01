@@ -1,6 +1,5 @@
-import { ApplicationConfig, inject, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter, withComponentInputBinding, withInMemoryScrolling, withViewTransitions } from '@angular/router';
-import { Fx } from './fx/fx';
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
 
 import { routes } from './app.routes';
 
@@ -11,13 +10,6 @@ export const appConfig: ApplicationConfig = {
       routes,
       withComponentInputBinding(),
       withInMemoryScrolling({ scrollPositionRestoration: 'top', anchorScrolling: 'enabled' }),
-      // glatki prelaz između stranica — samo kad su efekti uključeni
-      withViewTransitions({
-        skipInitialTransition: true,
-        onViewTransitionCreated: ({ transition }) => {
-          if (!inject(Fx).on()) transition.skipTransition();
-        },
-      }),
     ),
   ],
 };

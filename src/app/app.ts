@@ -3,13 +3,12 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { filter } from 'rxjs';
 import { Data } from './core/data';
 import { I18n } from './core/i18n';
-import { FxCursor } from './fx/cursor';
 import { Lightbox } from './shared/lightbox';
 
 @Component({
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Lightbox, FxCursor],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Lightbox],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

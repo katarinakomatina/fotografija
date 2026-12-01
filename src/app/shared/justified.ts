@@ -14,9 +14,6 @@ import { Photo } from '../core/models';
 import { I18n } from '../core/i18n';
 import { Data } from '../core/data';
 import { PhotoView } from './photo';
-import { FxReveal } from '../fx/reveal';
-import { FxTilt } from '../fx/tilt';
-import { FxWater } from '../fx/water';
 
 interface Item {
   photo: Photo;
@@ -33,7 +30,7 @@ interface Item {
 @Component({
   selector: 'app-justified',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PhotoView, FxReveal, FxTilt, FxWater],
+  imports: [PhotoView],
   template: `
     @for (row of visible(); track $index) {
       <div class="row" [style.gap.px]="gap()">
@@ -41,10 +38,6 @@ interface Item {
           <button
             type="button"
             class="ph"
-            fxReveal
-            [fxDelay]="$index"
-            fxTilt
-            [fxWater]="it.photo"
             [style.width.px]="it.w"
             [style.height.px]="it.h"
             (click)="open.emit(it.index)"

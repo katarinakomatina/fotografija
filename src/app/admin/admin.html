@@ -367,14 +367,6 @@
     @if (site(); as s) {
       <div class="pagepad texts">
         <div class="ccard">
-          <h3>Animacije i efekti</h3>
-          <label class="check">
-            <input type="checkbox" [checked]="s.effects !== false" (change)="updateSite({ effects: $any($event.target).checked })" />
-            Uključeno — glavna slika se "razvija" i talasa kao u mračnoj komori, slike u galeriji se talasaju kao voda, let kroz omiljene fotografije (3D), razglednice se okreću, pomeranje pri skrolu, 3D naginjanje slika, avion preko mape, lepši kursor, prelazi između stranica
-          </label>
-          <p class="hint">Ako ti se ne sviđa, samo isključi, sačuvaj i pošalji na GitHub — sajt izgleda kao pre. Ljudima koji su u telefonu/računaru uključili "smanji animacije" efekti se nikad ne prikazuju.</p>
-        </div>
-        <div class="ccard">
           <h3>Naslovna</h3>
           <div class="cgrid">
             <label>Rečenica ispod imena (srpski)<input [value]="s.taglineSr" (change)="updateSite({ taglineSr: val($event) })" /></label>

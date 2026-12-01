@@ -1,19 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Data } from '../core/data';
-import { Photo } from '../core/models';
 import { I18n } from '../core/i18n';
 import { PhotoView } from '../shared/photo';
 import { WorldMap } from '../shared/world-map';
 import { LightboxService } from '../shared/lightbox';
-import { Fx } from '../fx/fx';
-import { FX } from '../fx';
-import { fullUrl } from '../core/data';
 
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, PhotoView, WorldMap, ...FX],
+  imports: [RouterLink, PhotoView, WorldMap],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
@@ -21,10 +17,6 @@ export class Home {
   protected readonly i18n = inject(I18n);
   protected readonly data = inject(Data);
   private readonly lb = inject(LightboxService);
-  protected readonly fx = inject(Fx);
-  /** slova imena, za animaciju naslova */
-  protected readonly first = [...'Katarina'];
-  protected readonly last = [...'Komatina'];
 
   readonly hero = computed(() => {
     const id = this.data.site()?.hero;
@@ -35,9 +27,6 @@ export class Home {
     const f = this.data.photos().filter((p) => p.featured);
     return f.length ? f : this.data.photos().slice(0, 8);
   });
-
-  /** sa efektima traka "stoji" dok klizi, pa je kraća (14 slika + "pogledaj sve") */
-  readonly reelList = computed(() => (this.fx.on() ? this.featured().slice(0, 14) : this.featured()));
 
   /** mala polaroid slika u uglu naslovne */
   /** mala slika (polaroid) — bira se u adminu; ako nije izabrana, prva izdvojena */
@@ -72,11 +61,6 @@ export class Home {
       }))
       .filter((c) => c.count > 0);
   });
-
-  /** adresa velike slike (za efekat mračne komore) */
-  full(p: Photo): string {
-    return fullUrl(p);
-  }
 
   openFeatured(i: number): void {
     this.lb.open(this.featured(), i);

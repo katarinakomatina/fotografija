@@ -308,118 +308,26 @@ a:hover > .arrow {
   }
 }
 
-/* =====================================================================
-   EFEKTI (folder src/app/fx) — rade samo kad su uključeni u adminu
-   ===================================================================== */
-
-/* pojavljivanje pri skrolu */
-.fx-r {
-  opacity: 0;
-  translate: 0 46px;
-  transition:
-    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--fx-d, 0ms),
-    translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--fx-d, 0ms),
-    scale 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--fx-d, 0ms),
-    rotate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--fx-d, 0ms);
-}
-.fx-r.fx-zoom {
-  scale: 0.92;
-}
-.fx-r.fx-deal {
-  translate: 0 120px;
-  rotate: -12deg;
-}
-.fx-r.fx-in {
-  opacity: 1;
-  translate: 0 0;
-  scale: 1;
-  rotate: 0deg;
-}
-
-/* 3D naginjanje + odsjaj */
-.fx-tilt {
-  position: relative;
-  transform-style: preserve-3d;
-  transition:
-    rotate 0.25s ease-out,
-    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.35s !important;
-}
-.fx-glare {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  opacity: 0;
-  mix-blend-mode: soft-light;
-  transition: opacity 0.3s;
-}
-
 /* lepši kursor (samo računar): strelica boje mastila, rđasta na linkovima, lupa na slikama */
-html.fx-cursor {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 3l17 9.5-7.4 1.6L10.3 21z' fill='%232d241c' stroke='%23fbf7ee' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='4' cy='3' r='1.3' fill='%23a5532e'/%3E%3C/svg%3E") 4 3, auto;
-}
-html.fx-cursor a,
-html.fx-cursor button,
-html.fx-cursor [role='button'],
-html.fx-cursor label {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 3l17 9.5-7.4 1.6L10.3 21z' fill='%23a5532e' stroke='%23fbf7ee' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='21' cy='21' r='3' fill='none' stroke='%23a5532e' stroke-width='1.6'/%3E%3C/svg%3E") 4 3, pointer;
-}
-html.fx-cursor button.ph,
-html.fx-cursor .reel-item,
-html.fx-cursor .hero-img,
-html.fx-cursor .mini {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Ccircle cx='15' cy='15' r='10' fill='rgba(251,247,238,.35)' stroke='%23fbf7ee' stroke-width='4'/%3E%3Ccircle cx='15' cy='15' r='10' fill='none' stroke='%232d241c' stroke-width='2'/%3E%3Cpath d='M22.5 22.5l8 8' stroke='%23fbf7ee' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M22.5 22.5l8 8' stroke='%23a5532e' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M15 10.5v9M10.5 15h9' stroke='%232d241c' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 15 15, zoom-in;
-}
-html.fx-cursor input,
-html.fx-cursor textarea {
-  cursor: text;
-}
-
-/* naslov koji "pada" slovo po slovo */
-.fx-letters .l {
-  display: inline-block;
-  animation: fx-drop 0.9s cubic-bezier(0.2, 0.8, 0.2, 1.2) backwards;
-  animation-delay: calc(var(--i) * 45ms + 150ms);
-}
-@keyframes fx-drop {
-  from {
-    opacity: 0;
-    transform: translateY(-0.6em) rotate(-14deg);
+@media (hover: hover) and (pointer: fine) {
+  html {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 3l17 9.5-7.4 1.6L10.3 21z' fill='%232d241c' stroke='%23fbf7ee' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='4' cy='3' r='1.3' fill='%23a5532e'/%3E%3C/svg%3E") 4 3, auto;
   }
-}
-
-/* prelaz između stranica (View Transitions) */
-::view-transition-old(root) {
-  animation: fx-page-out 0.35s ease both;
-}
-::view-transition-new(root) {
-  animation: fx-page-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-@keyframes fx-page-out {
-  to {
-    opacity: 0;
-    transform: translateY(-14px);
+  a,
+  button,
+  [role='button'],
+  label {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 3l17 9.5-7.4 1.6L10.3 21z' fill='%23a5532e' stroke='%23fbf7ee' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='21' cy='21' r='3' fill='none' stroke='%23a5532e' stroke-width='1.6'/%3E%3C/svg%3E") 4 3, pointer;
   }
-}
-@keyframes fx-page-in {
-  from {
-    opacity: 0;
-    transform: translateY(22px);
+  button.ph,
+  .reel-item,
+  .hero-img,
+  .mini {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 36 36'%3E%3Ccircle cx='15' cy='15' r='10' fill='rgba(251,247,238,.35)' stroke='%23fbf7ee' stroke-width='4'/%3E%3Ccircle cx='15' cy='15' r='10' fill='none' stroke='%232d241c' stroke-width='2'/%3E%3Cpath d='M22.5 22.5l8 8' stroke='%23fbf7ee' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M22.5 22.5l8 8' stroke='%23a5532e' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M15 10.5v9M10.5 15h9' stroke='%232d241c' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 13 13, zoom-in;
   }
-}
-
-/* voda preko slike u galeriji */
-.fx-water {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  transition: opacity 0.4s;
-}
-.fx-water canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transition: opacity 0.25s;
+  input,
+  textarea,
+  select {
+    cursor: text;
+  }
 }
